@@ -3,7 +3,7 @@ name: Run Job
 on:
   schedule:
     - cron: '*/30 20-23 * * 0-4'
-    - cron: '*/30 0-1 * * 1-5'
+    - cron: '*/30 0-8 * * 1-5'
   workflow_dispatch:
 
 jobs:
