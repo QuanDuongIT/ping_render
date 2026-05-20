@@ -13,4 +13,4 @@ jobs:
     steps:
       - name: Trigger Job
         run: |
-          curl -X POST https://test-render-76pk.onrender.com/api/weather
+          curl -X POST https://my-vnstock.onrender.com/api/stock/data
