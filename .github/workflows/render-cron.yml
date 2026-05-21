@@ -11,6 +11,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Trigger Job
+      - name: Trigger Sync API
+        id: sync
         run: |
-          curl -X POST https://my-vnstock.onrender.com/api/stock/data
+          response=$(curl -s -w "\nHTTP_CODE:%{http_code}" -X POST https://my-vnstock.onrender.com/api/stock/sync)
+
+          echo "Raw response:"
+          echo "$response"
+
+          body=$(echo "$response" | sed '$d')
+          code=$(echo "$response" | tail -n 1 | cut -d':' -f2)
+
+          echo "Response body: $body"
+          echo "HTTP code: $code"
+
+          echo "body=$body" >> $GITHUB_OUTPUT
+          echo "code=$code" >> $GITHUB_OUTPUT
+
+      - name: Summary
+        run: |
+          echo "Result: ${{ steps.sync.outputs.body }}"
+          echo "HTTP: ${{ steps.sync.outputs.code }}"
